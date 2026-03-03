@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deadline Intelligence — Page Scanner</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+        }
+
+        .di-panel-shell {
+            height: 100%;
+        }
+        .sp-view { display: none; }
+        .sp-view.active { display: block; }
+
+        /* Scanning animation */
+        .di-scan-bar {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #6366f1, transparent);
+            background-size: 200% 100%;
+            animation: diScanBar 1.6s ease infinite;
+        }
+
+        @keyframes diScanBar {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        .di-scan-bar.hidden {
+            display: none;
+        }
+
+    </style>
+</head>
+
+<body class="di-shell">
+
+    <div class="di-panel-shell">
+        <!-- Header -->
+        <header class="di-header">
+            <div class="di-header-logo">🔍</div>
+            <div style="flex:1;">
+                <div class="di-header-title">Page Scanner</div>
+                <div class="di-header-subtitle" id="sp-subtitle">Scanning current page…</div>
+            </div>
+            <button id="sp-refresh-btn" class="di-btn di-btn-secondary di-btn-sm" title="Re-scan page"
+                style="background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.3);">
+                ↺ Rescan
+            </button>
+        </header>
+
+        <nav class="di-tabs" id="sp-mode-tabs" role="tablist">
+            <button class="di-tab active" data-view="page" role="tab" aria-selected="true">This Page</button>
+            <button class="di-tab" data-view="tracker" role="tab" aria-selected="false">My Tracker</button>
+        </nav>
+
+        <section id="sp-view-page" class="sp-view active" role="tabpanel">
+            <div class="di-scan-bar" id="sp-scan-bar"></div>
+            <div class="di-content" id="sp-content"></div>
+        </section>
+
+        <section id="sp-view-tracker" class="sp-view" role="tabpanel">
+            <div class="di-content" id="sp-tracker-content"></div>
+        </section>
+    </div>
+
+    <script type="module" src="sidepanel.js"></script>
+</body>
+
+</html>

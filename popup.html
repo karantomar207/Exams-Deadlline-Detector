@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deadline Intelligence</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { margin: 0; overflow-x: hidden; }
+    .di-popup-body { overflow-y: auto; }
+    .di-popup-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 520px;
+      max-height: 600px;
+      width: 380px;
+    }
+    .di-tab-panels { flex: 1; overflow-y: auto; }
+    .di-panel { display: none; }
+    .di-panel.active { display: flex; flex-direction: column; }
+  </style>
+</head>
+<body class="di-shell di-popup-body">
+
+<div class="di-popup-shell">
+  <!-- Header -->
+  <header class="di-header">
+    <div class="di-header-logo">🗓</div>
+    <div>
+      <div class="di-header-title">Deadline Intelligence</div>
+      <div class="di-header-subtitle">Your personal deadline tracker</div>
+    </div>
+  </header>
+
+  <section class="di-popup-overview" aria-label="Tracker summary">
+    <div class="di-overview-item">
+      <span class="di-overview-label">Saved</span>
+      <span class="di-overview-value" id="ov-saved">0</span>
+    </div>
+    <div class="di-overview-item">
+      <span class="di-overview-label">Upcoming</span>
+      <span class="di-overview-value" id="ov-upcoming">0</span>
+    </div>
+    <div class="di-overview-item">
+      <span class="di-overview-label">Past</span>
+      <span class="di-overview-value" id="ov-past">0</span>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <nav class="di-tabs" role="tablist">
+    <button class="di-tab active" data-tab="saved"    role="tab" aria-selected="true">
+      Saved <span class="di-tab-count" id="count-saved">0</span>
+    </button>
+    <button class="di-tab"        data-tab="upcoming" role="tab" aria-selected="false">
+      Upcoming <span class="di-tab-count" id="count-upcoming">0</span>
+    </button>
+    <button class="di-tab"        data-tab="past"     role="tab" aria-selected="false">
+      Past <span class="di-tab-count" id="count-past">0</span>
+    </button>
+  </nav>
+
+  <!-- Tab panels -->
+  <div class="di-tab-panels">
+    <div class="di-panel active di-content" id="panel-saved"    role="tabpanel"></div>
+    <div class="di-panel di-content"         id="panel-upcoming" role="tabpanel"></div>
+    <div class="di-panel di-content"         id="panel-past"    role="tabpanel"></div>
+  </div>
+</div>
+
+<script type="module" src="popup.js"></script>
+</body>
+</html>
